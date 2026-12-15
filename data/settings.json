@@ -1,0 +1,6 @@
+{
+ "model": "gemini-4-hydrogen-high",
+ "fidelity": 3,
+ "autoReview": false,
+ "theme": "auto"
+}

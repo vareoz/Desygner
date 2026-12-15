@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Icono de Trazo: una curva de Bézier con sus puntos de ancla, sobre la forma estándar de macOS. -->
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5F80FF"/>
+      <stop offset="1" stop-color="#2340CC"/>
+    </linearGradient>
+    <linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0A1030" flood-opacity=".32"/>
+    </filter>
+    <pattern id="puntos" width="64" height="64" patternUnits="userSpaceOnUse" x="36" y="36">
+      <circle cx="32" cy="32" r="3.2" fill="#fff" opacity=".17"/>
+    </pattern>
+    <clipPath id="forma"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+  <g filter="url(#sombra)"><rect x="100" y="100" width="824" height="824" rx="186" fill="url(#fondo)"/></g>
+  <g clip-path="url(#forma)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#puntos)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#brillo)"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <path d="M292 700L424 380M732 324L600 644" stroke-width="9" stroke-opacity=".5"/>
+    <path d="M292 700C424 380 600 644 732 324" stroke-width="60"/>
+  </g>
+  <circle cx="424" cy="380" r="21" fill="#fff" fill-opacity=".85"/>
+  <circle cx="600" cy="644" r="21" fill="#fff" fill-opacity=".85"/>
+  <rect x="242" y="650" width="100" height="100" rx="22" fill="#fff"/>
+  <rect x="682" y="274" width="100" height="100" rx="22" fill="#fff"/>
+  <rect x="268" y="676" width="48" height="48" rx="10" fill="#2F54EB"/>
+  <rect x="708" y="300" width="48" height="48" rx="10" fill="#2F54EB"/>
+</svg>

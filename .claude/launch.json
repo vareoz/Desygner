@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "trazo",
+      "runtimeExecutable": "/usr/bin/python3",
+      "runtimeArgs": ["server.py", "--no-open", "--port", "4747"],
+      "port": 4747
+    }
+  ]
+}

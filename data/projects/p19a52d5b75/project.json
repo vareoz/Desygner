@@ -1,0 +1,70 @@
+{
+ "id": "p19a52d5b75",
+ "name": "Brasa — Asador de leña en Indautxu, Bilbao",
+ "autoNamed": true,
+ "createdAt": 1797352362.9635022,
+ "updatedAt": 1797352442.2400918,
+ "template": "landing",
+ "mode": "design",
+ "model": "gemini-4-hydrogen-medium",
+ "designSystemId": null,
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "fidelity": 2,
+ "conversationId": "697986b7-520f-4b08-8eb2-a0a517f4597c",
+ "reference": null,
+ "score": null,
+ "messages": [
+  {
+   "role": "user",
+   "text": "Landing para «Brasa», un asador de leña de barrio en Bilbao: reservas online, carta corta de temporada y tono cálido y directo. Quiero que se sienta artesanal pero actual, nada de plantilla genérica.",
+   "attachments": [],
+   "reference": false,
+   "selection": null,
+   "id": "m9d352fa968",
+   "createdAt": 1797352362.964426
+  },
+  {
+   "role": "assistant",
+   "kind": "design",
+   "text": "He creado la landing de Brasa con una estética editorial cálida sobre papel crudo, carbón y terracota, pensada para abrir en Indautxu (he situado el local de partida en la calle Doctor Areilza, 18, con horarios de comida y cena). Incluye cabecera con acceso rápido, portada con pizarra del día, carta corta interactiva por pestañas, bloque sobre el oficio de la encina, formulario funcional de reservas con confirmación al instante y mapa esquemático del barrio. Dime si quieres cambiar la dirección o zona de Bilbao, ajustar los platos y precios de la carta o añadir fotografías reales de la parrilla.",
+   "steps": [
+    {
+     "i": 2,
+     "name": "write_file",
+     "path": "index.html",
+     "state": "DONE",
+     "error": null
+    }
+   ],
+   "status": "ok",
+   "error": null,
+   "errorKind": null,
+   "usage": {
+    "input_tokens": 49909,
+    "output_tokens": 20188,
+    "thinking_tokens": 1976,
+    "cache_read_tokens": 29951,
+    "total_tokens": 70097
+   },
+   "duration": 76.7,
+   "version": 1,
+   "id": "m438b055d8c",
+   "createdAt": 1797352442.239944
+  }
+ ],
+ "versions": [
+  {
+   "n": 1,
+   "createdAt": 1797352439.643311,
+   "label": "Landing para «Brasa», un asador de leña de barrio en Bilbao: reservas online, carta corta de temporada y tono cálido y directo. Quiero que s",
+   "kind": "agent",
+   "hash": "281c7ad9499322e1f59eb383ecc298494b2aa2ff",
+   "score": null
+  }
+ ],
+ "currentVersion": 1,
+ "notes": []
+}

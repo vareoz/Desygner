@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasa — Asador de leña en Indautxu, Bilbao</title>
+  <meta name="description" content="Brasa es un asador de leña de barrio en Bilbao. Carta corta de temporada, parrilla de encina y reservas online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Palette */
+      --bg-paper: #F5F0E8;
+      --bg-warm: #EBE3D5;
+      --bg-charcoal: #1B1815;
+      --bg-charcoal-soft: #26211D;
+      --bg-footer: #13110F;
+
+      --ink-primary: #1B1815;
+      --ink-secondary: #5A524A;
+      --ink-muted: #786E65;
+      --ink-on-dark: #F5F0E8;
+      --ink-on-dark-muted: #B8AEA3;
+
+      --accent-ember: #B84322;
+      --accent-ember-hover: #9E3517;
+      --accent-glow: #D96B38;
+      --accent-soft: rgba(184, 67, 34, 0.10);
+
+      --border-hairline: #DDD4C6;
+      --border-dark: #352F2A;
+
+      /* Typography */
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Type Scale */
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.375rem;
+      --text-2xl: 1.875rem;
+      --text-3xl: clamp(2.125rem, 3.2vw, 2.75rem);
+      --text-hero: clamp(2.75rem, 5.2vw, 4.5rem);
+
+      /* Spacing & Radii */
+      --container-max: 1280px;
+      --gutter: clamp(1.25rem, 4vw, 3.5rem);
+      --section-pad: clamp(4rem, 7vw, 6.5rem);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      /* Shadows */
+      --shadow-card: 0 18px 42px -18px rgba(27, 24, 21, 0.16);
+      --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-ember);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink-primary);
+      color: var(--ink-on-dark);
+      padding: 0.75rem 1.25rem;
+      z-index: 100;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    /* Header / Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.625rem;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .brand-loc {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-primary);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent-ember);
+      color: #FFFBF7 !important;
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-ember-hover);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta:active {
+      transform: translateY(0);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.65rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-paper);
+      padding: 1.25rem var(--gutter) 1.5rem;
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .mobile-drawer a {
+      font-size: var(--text-lg);
+      font-weight: 500;
+      padding: 0.25rem 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(2.5rem, 5vw, 4.25rem) clamp(3rem, 5.5vw, 4.75rem);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-ember);
+      margin-bottom: 1.25rem;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-ember);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: var(--text-hero);
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.5rem;
+      max-width: 14ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent-ember);
+    }
+
+    .hero-copy {
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      color: var(--ink-secondary);
+      max-width: 48ch;
+      margin: 0 0 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem 1.75rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background: var(--accent-ember);
+      color: #FFFBF7;
+      padding: 0.95rem 1.85rem;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      font-size: var(--text-base);
+      border: none;
+      cursor: pointer;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-ember-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-link {
+      font-weight: 500;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--ink-primary);
+      padding-bottom: 2px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .btn-link:hover {
+      color: var(--accent-ember);
+      border-color: var(--accent-ember);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, auto));
+      gap: 1.25rem 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+      max-width: 36rem;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .meta-value {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    /* Hero Visual Hearth Card */
+    .hearth-panel {
+      background: var(--bg-charcoal);
+      color: var(--ink-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hearth-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-on-dark-muted);
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hearth-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #F4A27E;
+    }
+
+    .hearth-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-glow);
+    }
+
+    .hearth-art {
+      margin: 1.25rem 0 1.5rem;
+      background: radial-gradient(circle at 50% 78%, rgba(217, 107, 56, 0.24), rgba(27, 24, 21, 0) 68%);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 0.75rem 0.75rem;
+      border: 1px solid var(--border-dark);
+    }
+
+    .hearth-board-title {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 500;
+      margin: 0 0 0.75rem;
+      color: var(--ink-on-dark);
+    }
+
+    .hearth-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .hearth-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: var(--text-sm);
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed var(--border-dark);
+    }
+
+    .hearth-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hearth-dish {
+      color: var(--ink-on-dark);
+      font-weight: 500;
+    }
+
+    .hearth-note {
+      color: var(--ink-on-dark-muted);
+      font-size: var(--text-xs);
+    }
+
+    .hearth-price {
+      color: #F4A27E;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Section Shared */
+    .section {
+      padding-block: var(--section-pad);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-kicker {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-ember);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: var(--text-3xl);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .section-lead {
+      color: var(--ink-secondary);
+      max-width: 42ch;
+      margin: 0;
+      font-size: var(--text-base);
+    }
+
+    /* Menu Section */
+    .menu-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 1rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink-primary);
+      background: var(--bg-warm);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink-primary);
+      color: var(--ink-on-dark);
+    }
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.75fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+
+    .menu-panel {
+      display: none;
+    }
+
+    .menu-panel.is-active {
+      display: block;
+    }
+
+    .menu-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.35rem 1.5rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
+      align-items: baseline;
+    }
+
+    .menu-item:first-child {
+      padding-top: 0;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    .menu-item-price {
+      font-weight: 600;
+      font-size: var(--text-base);
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .menu-item-desc {
+      grid-column: 1 / 2;
+      color: var(--ink-secondary);
+      font-size: var(--text-sm);
+      margin: 0;
+      max-width: 54ch;
+    }
+
+    .menu-aside {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+
+    .menu-aside-tag {
+      display: inline-block;
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-ember);
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-aside h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 500;
+      margin: 0 0 0.75rem;
+    }
+
+    .menu-aside p {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      margin: 0 0 1.25rem;
+    }
+
+    .aside-specials {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .aside-specials li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: var(--text-sm);
+    }
+
+    .aside-specials li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Fire / Craft Section (Dark) */
+    .fire-section {
+      background: var(--bg-charcoal);
+      color: var(--ink-on-dark);
+    }
+
+    .fire-section .section-kicker {
+      color: #F4A27E;
+    }
+
+    .fire-section .section-lead {
+      color: var(--ink-on-dark-muted);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar {
+      background: var(--bg-charcoal-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pillar-num {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      color: #F4A27E;
+      font-weight: 600;
+    }
+
+    .pillar h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 500;
+      margin: 0;
+      color: var(--ink-on-dark);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+      line-height: 1.65;
+    }
+
+    /* Reservation Section */
+    .reserve-section {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .reserve-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .reserve-notes {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .reserve-note-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: var(--text-sm);
+    }
+
+    .reserve-note-row strong {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .reserve-note-row span {
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .booking-card {
+      background: #FFFDF9;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label, .field-label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+    }
+
+    .input {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      color: var(--ink-primary);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--accent-ember);
+      background: #FFFFFF;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-choice {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .pill-choice:hover {
+      border-color: var(--ink-primary);
+    }
+
+    .pill-choice.is-selected {
+      background: var(--ink-primary);
+      color: var(--ink-on-dark);
+      border-color: var(--ink-primary);
+    }
+
+    .pill-choice.is-slot.is-selected {
+      background: var(--accent-ember);
+      border-color: var(--accent-ember);
+      color: #FFFBF7;
+    }
+
+    .form-error {
+      color: #A12614;
+      font-size: var(--text-xs);
+      min-height: 1.1em;
+      margin-top: 0.25rem;
+    }
+
+    .booking-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .booking-hint {
+      font-size: var(--text-xs);
+      color: var(--ink-muted);
+    }
+
+    .booking-confirmation {
+      display: none;
+    }
+
+    .booking-confirmation.is-visible {
+      display: block;
+    }
+
+    .ticket-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--accent-ember);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .ticket-box dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1.5rem;
+      font-size: var(--text-sm);
+    }
+
+    .ticket-box dt {
+      color: var(--ink-muted);
+    }
+
+    .ticket-box dd {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--ink-primary);
+      color: var(--ink-primary);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: var(--ink-primary);
+      color: var(--ink-on-dark);
+    }
+
+    /* Neighborhood Section */
+    .barrio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+
+    .map-frame {
+      background: var(--bg-warm);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+    }
+
+    .barrio-details h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 500;
+      margin: 0 0 0.75rem;
+    }
+
+    .barrio-details p {
+      color: var(--ink-secondary);
+      margin: 0 0 1.5rem;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+
+    .hours-table th, .hours-table td {
+      text-align: left;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hours-table th {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .hours-table td {
+      text-align: right;
+      color: var(--ink-secondary);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-footer);
+      color: var(--ink-on-dark);
+      padding-block: 3.5rem 2.25rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+    }
+
+    .footer-tagline {
+      color: var(--ink-on-dark-muted);
+      font-size: var(--text-sm);
+      max-width: 34ch;
+      margin: 0;
+    }
+
+    .footer-cols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem 4rem;
+    }
+
+    .footer-col h4 {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-on-dark-muted);
+      margin: 0 0 0.85rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: var(--text-sm);
+    }
+
+    .footer-col a:hover {
+      color: #F4A27E;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      font-size: var(--text-xs);
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .menu-layout,
+      .reserve-grid,
+      .barrio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: var(--text-sm);
+        font-weight: 500;
+      }
+
+      .hero-meta {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand" aria-label="Brasa, asador de leña en Bilbao">
+        <span class="brand-name">Brasa</span>
+        <span class="brand-loc">Indautxu · Bilbao</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#carta">La carta</a>
+        <a href="#fuego">El fuego</a>
+        <a href="#barrio">El barrio</a>
+        <a href="#reservar" class="nav-cta">Reservar mesa</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" id="menu-toggle-btn">
+        Menú
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-menu">
+      <nav aria-label="Navegación móvil">
+        <a href="#carta">La carta</a>
+        <a href="#fuego">El fuego</a>
+        <a href="#barrio">El barrio</a>
+        <a href="#reservar" class="nav-cta">Reservar mesa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Asador de leña de barrio · Bilbao
+          </span>
+          <h1 class="hero-title">Encina, hierro y <em>tiempo</em>. Nada más.</h1>
+          <p class="hero-copy">
+            En Doctor Areilza encendemos la parrilla cada mañana a las once. Carta corta de temporada, cortes de caserío, pescado de lonja y una barra honesta para comer sin prisas.
+          </p>
+          <div class="hero-actions">
+            <a href="#reservar" class="btn-primary">Reservar mesa</a>
+            <a href="#carta" class="btn-link">Ver la carta de hoy →</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <span class="meta-label">Hoy en servicio</span>
+              <span class="meta-value tabular">13:30–16:00 · 20:30–23:30</span>
+            </div>
+            <div>
+              <span class="meta-label">Dirección</span>
+              <span class="meta-value">C/ Doctor Areilza, 18</span>
+            </div>
+            <div>
+              <span class="meta-label">Teléfono</span>
+              <span class="meta-value tabular">944 128 390</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hearth-panel" aria-label="Pizarra de la parrilla de hoy">
+          <div class="hearth-top">
+            <span>Parrilla abierta</span>
+            <span class="hearth-live">
+              <span class="hearth-live-dot" aria-hidden="true"></span>
+              Leña de encina · 320 °C
+            </span>
+          </div>
+
+          <div class="hearth-art">
+            <svg viewBox="0 0 360 150" role="img" aria-label="Ilustración de parrilla de hierro sobre brasas de encina">
+              <!-- Grill frame -->
+              <rect x="24" y="22" width="312" height="54" rx="4" fill="none" stroke="#6E655D" stroke-width="2" />
+              <!-- Grill bars -->
+              <g stroke="#9B9084" stroke-width="2.5" stroke-linecap="round">
+                <line x1="48" y1="22" x2="48" y2="76" />
+                <line x1="74" y1="22" x2="74" y2="76" />
+                <line x1="100" y1="22" x2="100" y2="76" />
+                <line x1="126" y1="22" x2="126" y2="76" />
+                <line x1="152" y1="22" x2="152" y2="76" />
+                <line x1="178" y1="22" x2="178" y2="76" />
+                <line x1="204" y1="22" x2="204" y2="76" />
+                <line x1="230" y1="22" x2="230" y2="76" />
+                <line x1="256" y1="22" x2="256" y2="76" />
+                <line x1="282" y1="22" x2="282" y2="76" />
+                <line x1="308" y1="22" x2="308" y2="76" />
+              </g>
+              <!-- Rising heat lines -->
+              <g fill="none" stroke="#D96B38" stroke-width="1.6" stroke-linecap="round" opacity="0.75">
+                <path d="M95 16 C90 10, 100 6, 95 2" />
+                <path d="M180 16 C175 10, 185 6, 180 2" />
+                <path d="M265 16 C260 10, 270 6, 265 2" />
+              </g>
+              <!-- Embers & oak logs -->
+              <ellipse cx="180" cy="122" rx="135" ry="14" fill="#B84322" opacity="0.28" />
+              <g fill="#3A2D24" stroke="#B84322" stroke-width="1.4">
+                <rect x="64" y="102" width="118" height="18" rx="9" transform="rotate(-5 123 111)" />
+                <rect x="168" y="104" width="128" height="18" rx="9" transform="rotate(6 232 113)" />
+                <rect x="112" y="114" width="136" height="17" rx="8.5" />
+              </g>
+              <!-- Glowing coals -->
+              <g fill="#F4A27E">
+                <circle cx="96" cy="127" r="3" />
+                <circle cx="144" cy="131" r="2.5" />
+                <circle cx="186" cy="129" r="3.5" />
+                <circle cx="228" cy="132" r="2.5" />
+                <circle cx="268" cy="126" r="3" />
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="hearth-board-title">Hoy sale de la brasa</h2>
+          <ul class="hearth-list">
+            <li>
+              <div>
+                <div class="hearth-dish">Txuleta de vaca vieja</div>
+                <div class="hearth-note">Maduración 45 días · Caserío de Markina</div>
+              </div>
+              <span class="hearth-price tabular">58 € / kg</span>
+            </li>
+            <li>
+              <div>
+                <div class="hearth-dish">Rodaballo entero a la parrilla</div>
+                <div class="hearth-note">Lonja de Getaria · Refrito de ajo y guindilla</div>
+              </div>
+              <span class="hearth-price tabular">64 € / kg</span>
+            </li>
+            <li>
+              <div>
+                <div class="hearth-dish">Puerros de Mungia en rescoldo</div>
+                <div class="hearth-note">Aceite de oliva virgen y lascas de sal</div>
+              </div>
+              <span class="hearth-price tabular">13,50 €</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section class="section" id="carta">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Carta corta de temporada</span>
+            <h2 class="section-title">Pocos platos, todos de hoy</h2>
+          </div>
+          <p class="section-lead">
+            Cambiamos la carta según lo que entra de huerta y lonja. Todo pasa por la brasa de encina o se sirve en crudo sin disfraz.
+          </p>
+        </div>
+
+        <div class="menu-controls" role="tablist" aria-label="Secciones de la carta">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-empezar" id="tab-empezar">Para empezar</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-parrilla" id="tab-parrilla">De la parrilla</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-postres" id="tab-postres">Postres y bodega</button>
+        </div>
+
+        <div class="menu-layout">
+          <div>
+            <div id="panel-empezar" class="menu-panel is-active" role="tabpanel" aria-labelledby="tab-empezar">
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <span class="menu-item-name">Anchoas del Cantábrico en salazón</span>
+                  <span class="menu-item-price tabular">16,00 €</span>
+                  <p class="menu-item-desc">Costera de primavera, limpiadas a mano y servidas con pan de masa madre tostado en brasa.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Puerros de Mungia asados en rescoldo</span>
+                  <span class="menu-item-price tabular">13,50 €</span>
+                  <p class="menu-item-desc">Enteros bajo ceniza caliente, pelados en mesa con aceite virgen extra y sal de Añana.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Pimientos del piquillo de Lodosa</span>
+                  <span class="menu-item-price tabular">14,50 €</span>
+                  <p class="menu-item-desc">Asados a la leña y confitados despacio en su propio jugo con láminas de ajo.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Alubia pinta de Tolosa (solo mediodía)</span>
+                  <span class="menu-item-price tabular">18,00 €</span>
+                  <p class="menu-item-desc">Cocida a fuego lento en puchera con sus sacramentos aparte y guindilla de Ibarra.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Cogollos de Tudela a la plancha de hierro</span>
+                  <span class="menu-item-price tabular">11,00 €</span>
+                  <p class="menu-item-desc">Marcados por el corte, aliño tibio de vinagreta de txakoli y cebolleta fresca.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div id="panel-parrilla" class="menu-panel" role="tabpanel" aria-labelledby="tab-parrilla">
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <span class="menu-item-name">Txuleta de vaca vieja (para compartir)</span>
+                  <span class="menu-item-price tabular">58,00 € / kg</span>
+                  <p class="menu-item-desc">Corte grueso con infiltración alta, 45 días de cámara y reposo sobre tabla caliente.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Rodaballo salvaje de Getaria</span>
+                  <span class="menu-item-price tabular">64,00 € / kg</span>
+                  <p class="menu-item-desc">Asado entero en besuguera, terminado con refrito de ajo dorado, vinagre y guindilla.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Lomo de merluza de pintxo a la brasa</span>
+                  <span class="menu-item-price tabular">27,00 €</span>
+                  <p class="menu-item-desc">Sobre piel crujiente, acompañado de patata panadera pasada por el humo de encina.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Costilla de cerdo vasco Euskal Txerri</span>
+                  <span class="menu-item-price tabular">23,50 €</span>
+                  <p class="menu-item-desc">Cuatro horas a baja temperatura y golpe final de brasa viva con glaseado de sidra natural.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Patatas fritas en sebo y pimientos verdes</span>
+                  <span class="menu-item-price tabular">7,50 €</span>
+                  <p class="menu-item-desc">Guarnición clásica de asador, fritas al momento en sartén de hierro.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div id="panel-postres" class="menu-panel" role="tabpanel" aria-labelledby="tab-postres">
+              <ul class="menu-items">
+                <li class="menu-item">
+                  <span class="menu-item-name">Tarta de queso Idiazabal ahumado</span>
+                  <span class="menu-item-price tabular">8,50 €</span>
+                  <p class="menu-item-desc">Horneada cada mañana al calor residual del horno de leña, centro cremoso.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Cuajada de oveja latxa con miel de brezo</span>
+                  <span class="menu-item-price tabular">7,00 €</span>
+                  <p class="menu-item-desc">Terminada con piedra caliente al estilo tradicional de caserío.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Piña asada al ron viejo y helado de nata</span>
+                  <span class="menu-item-price tabular">8,00 €</span>
+                  <p class="menu-item-desc">Caramelizada directamente sobre la rejilla de la parrilla.</p>
+                </li>
+                <li class="menu-item">
+                  <span class="menu-item-name">Txakoli de Bakio (copa / botella)</span>
+                  <span class="menu-item-price tabular">4,20 € / 21 €</span>
+                  <p class="menu-item-desc">Fresco, salino y seco. Selección corta de 18 referencias entre Rioja Alavesa y Navarra.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="menu-aside">
+            <span class="menu-aside-tag">Fuera de carta · Lonja</span>
+            <h3>Lo que llegó esta mañana</h3>
+            <p>Piezas limitadas según subasta de Bermeo y Getaria. Pregunta en mesa antes de pedir.</p>
+            <ul class="aside-specials">
+              <li>
+                <span>Besugo al estilo Orio (2 pax)</span>
+                <strong class="tabular">68 €</strong>
+              </li>
+              <li>
+                <span>Txipirón de potera en su tinta</span>
+                <strong class="tabular">24 €</strong>
+              </li>
+              <li>
+                <span>Alcachofas de Tudela a la brasa</span>
+                <strong class="tabular">15 €</strong>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL FUEGO -->
+    <section class="section fire-section" id="fuego">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">El oficio</span>
+            <h2 class="section-title">Tres reglas que no negociamos</h2>
+          </div>
+          <p class="section-lead">
+            No tenemos carta interminable ni técnicas de laboratorio. Todo empieza en el leñero y termina en la mesa.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-num tabular">01 · COMBUSTIBLE</span>
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M14 4C14 4 19 9.5 19 14.5C19 17.5 16.8 20 14 20C11.2 20 9 17.5 9 14.5C9 12 10.5 9.8 11.5 8.5C11.8 10.5 13 11.2 13 11.2C13 11.2 12.2 7.5 14 4Z" stroke="#F4A27E" stroke-width="1.6" stroke-linejoin="round" />
+                <line x1="6" y1="23" x2="22" y2="23" stroke="#9B9084" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Leña de encina curada</h3>
+            <p>Solo quemamos encina seca de veinticuatro meses. Da una brasa densa, sin llama nerviosa, que aguanta el servicio entero a temperatura constante.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-num tabular">02 · DESPENSA</span>
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <path d="M5 14C8.5 9 19.5 9 23 14C19.5 19 8.5 19 5 14Z" stroke="#F4A27E" stroke-width="1.6" stroke-linejoin="round" />
+                <circle cx="17.5" cy="13.5" r="1.2" fill="#F4A27E" />
+                <path d="M5 14L2.5 11.5M5 14L2.5 16.5" stroke="#9B9084" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Lonja y caserío cercano</h3>
+            <p>Trabajamos directo con tres barcos de Getaria y dos ganaderías de Bizkaia. Si un día no hay buena pieza, ese plato se tacha de la pizarra.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-head">
+              <span class="pillar-num tabular">03 · PUNTO</span>
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="9" stroke="#F4A27E" stroke-width="1.6" />
+                <path d="M14 9V14L17.5 16" stroke="#F4A27E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Sal gruesa y reposo</h3>
+            <p>La carne sale atemperada y descansa antes del corte para que el jugo quede dentro. En el pescado, el punto exacto para que la espina salga limpia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section class="section reserve-section" id="reservar">
+      <div class="container reserve-grid">
+        <div>
+          <span class="section-kicker">Reservas online</span>
+          <h2 class="section-title">Guarda tu mesa junto al fuego</h2>
+          <p class="section-lead" style="margin-top: 1rem;">
+            Comedor pequeño de doce mesas y cuatro puestos en barra. Confirmación al instante sin prepagos ni complicaciones.
+          </p>
+
+          <div class="reserve-notes">
+            <div class="reserve-note-row">
+              <strong>Comidas</strong>
+              <span class="tabular">Martes a domingo · 13:30 a 16:00</span>
+            </div>
+            <div class="reserve-note-row">
+              <strong>Cenas</strong>
+              <span class="tabular">Miércoles a sábado · 20:30 a 23:30</span>
+            </div>
+            <div class="reserve-note-row">
+              <strong>Grupos de más de 6</strong>
+              <span>Llámanos al 944 128 390 para preparar mesa corrida</span>
+            </div>
+            <div class="reserve-note-row">
+              <strong>Barra libre sin reserva</strong>
+              <span>Siempre guardamos cuatro taburetes para el barrio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-card">
+          <form id="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="booking-date">Fecha</label>
+                <input type="date" id="booking-date" name="date" class="input tabular" required />
+              </div>
+
+              <div class="field">
+                <span class="field-label">Turno</span>
+                <div class="pill-group" role="group" aria-label="Turno de comida o cena">
+                  <button type="button" class="pill-choice is-shift is-selected" data-shift="Comida">Comida</button>
+                  <button type="button" class="pill-choice is-shift" data-shift="Cena">Cena</button>
+                </div>
+              </div>
+
+              <div class="field field-full">
+                <span class="field-label">Personas</span>
+                <div class="pill-group" role="group" aria-label="Número de comensales">
+                  <button type="button" class="pill-choice is-guests is-selected" data-guests="2">2</button>
+                  <button type="button" class="pill-choice is-guests" data-guests="3">3</button>
+                  <button type="button" class="pill-choice is-guests" data-guests="4">4</button>
+                  <button type="button" class="pill-choice is-guests" data-guests="5">5</button>
+                  <button type="button" class="pill-choice is-guests" data-guests="6">6</button>
+                </div>
+              </div>
+
+              <div class="field field-full">
+                <span class="field-label">Hora disponible</span>
+                <div class="pill-group" id="time-slots" role="group" aria-label="Horas disponibles">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="booking-name">Tu nombre</label>
+                <input type="text" id="booking-name" name="name" class="input" placeholder="Ej. Mikel Etxebarria" required />
+              </div>
+
+              <div class="field">
+                <label for="booking-phone">Teléfono</label>
+                <input type="tel" id="booking-phone" name="phone" class="input tabular" placeholder="600 123 456" required />
+              </div>
+
+              <div class="field field-full">
+                <label for="booking-notes">Nota para cocina o sala (opcional)</label>
+                <input type="text" id="booking-notes" name="notes" class="input" placeholder="Alergias, trona, preferencia cerca de la parrilla..." />
+              </div>
+            </div>
+
+            <div class="form-error" id="booking-error" role="alert" aria-live="polite"></div>
+
+            <div class="booking-submit-row">
+              <span class="booking-hint">Cancelación gratuita hasta 2 h antes.</span>
+              <button type="submit" class="btn-primary">Confirmar reserva</button>
+            </div>
+          </form>
+
+          <div class="booking-confirmation" id="booking-confirmation" aria-live="polite">
+            <span class="section-kicker">Reserva confirmada</span>
+            <h3 style="font-family: var(--font-display); font-size: var(--text-2xl); margin: 0 0 0.5rem;">Te esperamos en Brasa</h3>
+            <p style="color: var(--ink-secondary); margin: 0; font-size: var(--text-sm);">
+              Hemos guardado tu mesa. Si surge cualquier cambio, llámanos al 944 128 390.
+            </p>
+            <div class="ticket-box">
+              <dl id="ticket-summary"></dl>
+            </div>
+            <button type="button" class="btn-secondary" id="booking-reset">Hacer otra reserva</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL BARRIO -->
+    <section class="section" id="barrio">
+      <div class="container barrio-grid">
+        <div class="map-frame">
+          <svg viewBox="0 0 520 300" role="img" aria-label="Plano esquemático de Indautxu situando Brasa en Calle Doctor Areilza 18">
+            <rect width="520" height="300" rx="8" fill="#F5F0E8" />
+            <!-- Street grid -->
+            <g stroke="#DDD4C6" stroke-width="14" stroke-linecap="square">
+              <line x1="0" y1="86" x2="520" y2="86" />
+              <line x1="0" y1="210" x2="520" y2="210" />
+              <line x1="155" y1="0" x2="155" y2="300" />
+              <line x1="365" y1="0" x2="365" y2="300" />
+            </g>
+            <!-- Street labels -->
+            <g fill="#786E65" font-family="DM Sans, sans-serif" font-size="11" font-weight="500">
+              <text x="190" y="90">ALAMEDA URQUIJO</text>
+              <text x="190" y="214">LICENCIADO POZA</text>
+              <text x="148" y="160" transform="rotate(-90 148 160)" text-anchor="middle">C/ DOCTOR AREILZA</text>
+              <text x="358" y="160" transform="rotate(-90 358 160)" text-anchor="middle">SIMÓN BOLÍVAR</text>
+            </g>
+            <!-- Metro Indautxu -->
+            <g transform="translate(365, 86)">
+              <circle r="11" fill="#1B1815" />
+              <text y="4" text-anchor="middle" fill="#F5F0E8" font-family="DM Sans, sans-serif" font-size="11" font-weight="600">M</text>
+              <text x="18" y="-12" fill="#5A524A" font-family="DM Sans, sans-serif" font-size="11">Metro Indautxu (2 min)</text>
+            </g>
+            <!-- Brasa Pin -->
+            <g transform="translate(155, 148)">
+              <circle r="18" fill="#B84322" opacity="0.18" />
+              <circle r="8" fill="#B84322" stroke="#FFFBF7" stroke-width="2.5" />
+              <rect x="16" y="-16" width="128" height="32" rx="6" fill="#1B1815" />
+              <text x="28" y="4" fill="#F5F0E8" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="500">Brasa · Areilza 18</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="barrio-details">
+          <span class="section-kicker">Indautxu · Bilbao</span>
+          <h3>En la acera tranquila de Doctor Areilza</h3>
+          <p>
+            A dos minutos de la boca de metro de Indautxu y justo al lado del ambiente de Licenciado Poza, pero en un tramo sereno donde se oye crepitar la leña al pasar.
+          </p>
+
+          <table class="hours-table" aria-label="Horario de apertura">
+            <tbody>
+              <tr>
+                <th>Lunes</th>
+                <td>Cerrado por descanso</td>
+              </tr>
+              <tr>
+                <th>Martes</th>
+                <td class="tabular">13:30 – 16:00</td>
+              </tr>
+              <tr>
+                <th>Miércoles a sábado</th>
+                <td class="tabular">13:30 – 16:00 · 20:30 – 23:30</td>
+              </tr>
+              <tr>
+                <th>Domingo</th>
+                <td class="tabular">13:30 – 16:30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">Brasa</p>
+          <p class="footer-tagline">Asador de leña de barrio en Indautxu. Encina, hierro y producto de temporada desde 2019.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Asador</h4>
+            <ul>
+              <li><a href="#carta">La carta</a></li>
+              <li><a href="#fuego">El fuego</a></li>
+              <li><a href="#reservar">Reservas online</a></li>
+              <li><a href="#barrio">Cómo llegar</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contacto</h4>
+            <ul>
+              <li>C/ Doctor Areilza, 18</li>
+              <li>48011 Bilbao, Bizkaia</li>
+              <li class="tabular">+34 944 128 390</li>
+              <li>hola@brasabilbao.eus</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Brasa Asador Bilbao</span>
+        <span>Hecho con leña de encina en Indautxu</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('menu-toggle-btn');
+      const mobileDrawer = document.getElementById('mobile-menu');
+      if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = mobileDrawer.classList.toggle('is-open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.remove('is-open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Menu tabs
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.menu-panel');
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('aria-controls');
+          tabButtons.forEach(function (b) {
+            b.setAttribute('aria-selected', 'false');
+          });
+          tabPanels.forEach(function (p) {
+            p.classList.remove('is-active');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          const panel = document.getElementById(targetId);
+          if (panel) panel.classList.add('is-active');
+        });
+      });
+
+      // Reservation form state
+      const dateInput = document.getElementById('booking-date');
+      const slotsContainer = document.getElementById('time-slots');
+      const shiftButtons = document.querySelectorAll('.is-shift');
+      const guestButtons = document.querySelectorAll('.is-guests');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingError = document.getElementById('booking-error');
+      const confirmationBox = document.getElementById('booking-confirmation');
+      const ticketSummary = document.getElementById('ticket-summary');
+      const resetBtn = document.getElementById('booking-reset');
+
+      const slotsByShift = {
+        Comida: ['13:30', '14:00', '14:30', '15:00'],
+        Cena: ['20:30', '21:00', '21:30', '22:15']
+      };
+
+      let selectedShift = 'Comida';
+      let selectedGuests = '2';
+      let selectedTime = slotsByShift.Comida[1];
+
+      // Default date = today
+      if (dateInput) {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, '0');
+        const dd = String(today.getDate()).padStart(2, '0');
+        const minDate = yyyy + '-' + mm + '-' + dd;
+        dateInput.min = minDate;
+        dateInput.value = minDate;
+      }
+
+      function renderSlots() {
+        if (!slotsContainer) return;
+        const times = slotsByShift[selectedShift];
+        if (!times.includes(selectedTime)) {
+          selectedTime = times[0];
+        }
+        slotsContainer.innerHTML = '';
+        times.forEach(function (time) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pill-choice is-slot tabular' + (time === selectedTime ? ' is-selected' : '');
+          btn.textContent = time;
+          btn.addEventListener('click', function () {
+            selectedTime = time;
+            renderSlots();
+          });
+          slotsContainer.appendChild(btn);
+        });
+      }
+
+      shiftButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          shiftButtons.forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          selectedShift = btn.dataset.shift;
+          renderSlots();
+        });
+      });
+
+      guestButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          guestButtons.forEach(function (b) { b.classList.remove('is-selected'); });
+          btn.classList.add('is-selected');
+          selectedGuests = btn.dataset.guests;
+        });
+      });
+
+      renderSlots();
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          bookingError.textContent = '';
+
+          const name = document.getElementById('booking-name').value.trim();
+          const phone = document.getElementById('booking-phone').value.trim();
+          const dateVal = dateInput.value;
+          const notes = document.getElementById('booking-notes').value.trim();
+
+          if (!dateVal) {
+            bookingError.textContent = 'Elige una fecha para tu reserva.';
+            dateInput.focus();
+            return;
+          }
+          if (name.length < 2) {
+            bookingError.textContent = 'Indícanos un nombre para anotar la mesa.';
+            document.getElementById('booking-name').focus();
+            return;
+          }
+          if (phone.replace(/\D/g, '').length < 9) {
+            bookingError.textContent = 'Introduce un teléfono de contacto válido (9 dígitos).';
+            document.getElementById('booking-phone').focus();
+            return;
+          }
+
+          const formattedDate = new Date(dateVal + 'T12:00:00').toLocaleDateString('es-ES', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long'
+          });
+
+          const rows = [
+            ['A nombre de', name],
+            ['Fecha', formattedDate],
+            ['Hora', selectedTime + ' (' + selectedShift + ')'],
+            ['Mesa para', selectedGuests + ' personas'],
+            ['Teléfono', phone]
+          ];
+          if (notes) rows.push(['Nota', notes]);
+
+          ticketSummary.innerHTML = rows.map(function (r) {
+            return '<dt>' + r[0] + '</dt><dd>' + r[1].replace(/</g, '&lt;') + '</dd>';
+          }).join('');
+
+          bookingForm.style.display = 'none';
+          confirmationBox.classList.add('is-visible');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          confirmationBox.classList.remove('is-visible');
+          bookingForm.style.display = 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

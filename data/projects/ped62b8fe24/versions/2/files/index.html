@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=574, initial-scale=1.0" />
+  <title>VPN App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 574px;
+      height: 1212px;
+      overflow: hidden;
+      background-color: #0E1311;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .screen {
+      width: 574px;
+      height: 1212px;
+      background-color: #F5F5F2;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Dark Panel */
+    .top-panel {
+      width: 574px;
+      height: 691px;
+      background-color: #0E1311;
+      border-bottom-left-radius: 44px;
+      border-bottom-right-radius: 44px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      padding: 26px 24px 0 23px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    /* Header Bar */
+    .header {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .icon-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background-color: #242928;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 84px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Connection Status Row */
+    .status-row {
+      margin-top: 43px;
+      padding: 0 1px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 32px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .status-dot-outer {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background-color: rgba(145, 232, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-dot-inner {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background-color: #93EA2A;
+    }
+
+    .status-label {
+      font-size: 23.5px;
+      font-weight: 500;
+      color: #FDFDFD;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .timer {
+      font-size: 23px;
+      font-weight: 400;
+      color: #919694;
+      letter-spacing: -0.3px;
+      line-height: 1;
+      padding-right: 1px;
+    }
+
+    /* Selected Server Row */
+    .server-row {
+      margin-top: 40px;
+      padding: 0 6px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .server-main {
+      display: flex;
+      align-items: center;
+    }
+
+    .flag-lg {
+      width: 59px;
+      height: 59px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .server-name {
+      margin-left: 27px;
+      font-size: 44px;
+      font-weight: 500;
+      color: #FDFDFD;
+      letter-spacing: -1.4px;
+      line-height: 1;
+    }
+
+    .bolt-badge {
+      margin-left: 28px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #D58432;
+      background-color: #1A140C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .star-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* More Fast Servers */
+    .fast-servers-title {
+      margin-top: 37px;
+      padding-left: 1px;
+      font-size: 28.5px;
+      font-weight: 500;
+      color: #FDFDFD;
+      letter-spacing: -0.7px;
+      line-height: 1.1;
+    }
+
+    .fast-servers-row {
+      margin-top: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+    }
+
+    .server-pills {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .server-pill {
+      height: 54px;
+      border-radius: 27px;
+      background-color: #161D1B;
+      padding: 0 21px 0 11px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .flag-sm {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .pill-text {
+      font-size: 21px;
+      font-weight: 500;
+      color: #EBEBEB;
+      letter-spacing: -0.45px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .search-icon {
+      width: 38px;
+      height: 38px;
+      margin-right: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Disconnect & Pause Action Row */
+    .action-row {
+      margin-top: 59px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 88px;
+    }
+
+    .disconnect-btn {
+      width: 400px;
+      height: 88px;
+      border-radius: 44px;
+      border: 3px solid #29E6C7;
+      background-color: #071512;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      font-weight: 600;
+      color: #29E6C7;
+      letter-spacing: -0.4px;
+    }
+
+    .pause-btn {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      border: 3px solid #FDFDFD;
+      background-color: #0E1311;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-right: 0;
+    }
+
+    .pause-inner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #FDFDFD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4.5px;
+    }
+
+    .pause-bar {
+      width: 3.8px;
+      height: 11px;
+      border-radius: 2px;
+      background-color: #0E1311;
+    }
+
+    /* More VPN Options */
+    .more-vpn-row {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      height: 32px;
+    }
+
+    .more-vpn-text {
+      font-size: 23px;
+      font-weight: 400;
+      color: #797E7D;
+      letter-spacing: -0.35px;
+      line-height: 1;
+    }
+
+    /* Light Middle Section */
+    .light-section {
+      flex: 1;
+      background-color: #F5F5F2;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      margin-top: 52px;
+      text-align: center;
+      font-size: 50px;
+      font-weight: 600;
+      color: #161D1B;
+      letter-spacing: -1.35px;
+      line-height: 1.05;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .option-card {
+      margin-top: 32px;
+      width: 574px;
+      height: 165px;
+      background-color: #FDFDFD;
+      border-radius: 34px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.055);
+      padding: 0 41px 0 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .scanner-circle {
+      width: 87px;
+      height: 87px;
+      border-radius: 50%;
+      border: 2.5px solid #1877B8;
+      background-color: #E2F1FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-text-group {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .card-title {
+      font-size: 31px;
+      font-weight: 500;
+      color: #0E1311;
+      letter-spacing: -0.7px;
+      line-height: 1.08;
+    }
+
+    .card-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #19E8C6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-subtitle {
+      font-size: 24px;
+      font-weight: 400;
+      color: #313634;
+      letter-spacing: -0.4px;
+      line-height: 1;
+    }
+
+    .chevron-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background-color: #EBEBEB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Second Partially Visible Card */
+    .option-card-peek {
+      margin-top: 15px;
+      width: 574px;
+      height: 165px;
+      background-color: #FDFDFD;
+      border-radius: 34px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      padding: 36px 50px 0 45px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .peek-circle-pink {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 2.5px solid #B51B5E;
+      background-color: #FBEAF2;
+      flex-shrink: 0;
+    }
+
+    .peek-chevron {
+      margin-top: 4px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background-color: #EBEBEB;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 574px;
+      height: 158px;
+      background-color: #0E1311;
+      border-top-left-radius: 44px;
+      border-top-right-radius: 44px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 32px;
+    }
+
+    .nav-items {
+      width: 100%;
+      padding: 0 23px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-item {
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-item-active {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background-color: #07EBC9;
+      box-shadow: 0 0 14px rgba(7, 235, 201, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 0;
+      right: 1px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #0E1311;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-badge-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background-color: #93EA2A;
+    }
+
+    .home-indicator {
+      margin-top: 36px;
+      width: 145px;
+      height: 6.5px;
+      border-radius: 3.5px;
+      background-color: #626564;
+    }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <!-- Top Dark Container -->
+    <section class="top-panel">
+      <!-- Top Header -->
+      <header class="header">
+        <div class="icon-btn" aria-label="Menu">
+          <svg width="28" height="22" viewBox="0 0 28 22" fill="none">
+            <line x1="2" y1="3" x2="26" y2="3" stroke="#FDFDFD" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="2" y1="11" x2="26" y2="11" stroke="#FDFDFD" stroke-width="2.6" stroke-linecap="round" />
+            <line x1="2" y1="19" x2="26" y2="19" stroke="#FDFDFD" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="brand-logo" aria-label="Brand Logo">
+          <svg width="86" height="58" viewBox="0 0 86 58" fill="none">
+            <!-- Top Swirl Arm -->
+            <path d="M13 21.5C18.5 9.5 31 1.5 44.5 2.5C56 3.4 64.5 10.5 68 18.5C70 23 67.5 28.5 62.5 29C57.5 29.5 54 25 50 22.5C44.5 19 37 17.5 30 19.5C22.5 21.5 17 25.5 12.5 26.5C11 26.8 11.5 24.5 13 21.5Z" fill="#07EBC9" />
+            <!-- Left Accent Droplet -->
+            <path d="M8.8 27.5C5.2 31.5 1.5 36.2 1.2 41.2C1 45 4 47.8 7.4 46C10 44.6 10.6 39.5 10.4 34.5C10.3 31.5 10.5 28.8 8.8 27.5Z" fill="#07EBC9" />
+            <!-- Bottom Swirl Arm (180-deg symmetric) -->
+            <path d="M73 36.5C67.5 48.5 55 56.5 41.5 55.5C30 54.6 21.5 47.5 18 39.5C16 35 18.5 29.5 23.5 29C28.5 28.5 32 33 36 35.5C41.5 39 49 40.5 56 38.5C63.5 36.5 69 32.5 73.5 31.5C75 31.2 74.5 33.5 73 36.5Z" fill="#07EBC9" />
+            <!-- Right Accent Droplet -->
+            <path d="M77.2 30.5C80.8 26.5 84.5 21.8 84.8 16.8C85 13 82 10.2 78.6 12C76 13.4 75.4 18.5 75.6 23.5C75.7 26.5 75.5 29.2 77.2 30.5Z" fill="#07EBC9" />
+          </svg>
+        </div>
+
+        <div class="icon-btn" aria-label="Notifications">
+          <svg width="26" height="30" viewBox="0 0 26 30" fill="none">
+            <path d="M13 2C14.1 2 15 2.9 15 4V4.8C19 5.8 21.5 9.3 21.5 13.6V19L24.5 22.5C24.9 23 24.5 23.8 23.8 23.8H2.2C1.5 23.8 1.1 23 1.5 22.5L4.5 19V13.6C4.5 9.3 7 5.8 11 4.8V4C11 2.9 11.9 2 13 2Z" fill="#797E7D" />
+            <path d="M9.8 25C10.3 26.7 11.5 27.8 13 27.8C14.5 27.8 15.7 26.7 16.2 25H9.8Z" fill="#797E7D" />
+          </svg>
+        </div>
+      </header>
+
+      <!-- Connection Status -->
+      <div class="status-row">
+        <div class="status-left">
+          <div class="status-dot-outer">
+            <div class="status-dot-inner"></div>
+          </div>
+          <span class="status-label">Connected to:</span>
+        </div>
+        <span class="timer">01:43:11</span>
+      </div>
+
+      <!-- Selected Server -->
+      <div class="server-row">
+        <div class="server-main">
+          <div class="flag-lg">
+            <svg width="59" height="59" viewBox="0 0 59 59">
+              <rect x="0" y="0" width="20" height="59" fill="#63A841" />
+              <rect x="20" y="0" width="19" height="59" fill="#F2F2EF" />
+              <rect x="39" y="0" width="20" height="59" fill="#C41628" />
+            </svg>
+          </div>
+          <h1 class="server-name">Firenze, IT</h1>
+          <div class="bolt-badge">
+            <svg width="14" height="20" viewBox="0 0 16 22" fill="none">
+              <path d="M9.8 1L2 12.2H8L6.2 21L14 9.8H8L9.8 1Z" fill="#DC872E" />
+            </svg>
+          </div>
+        </div>
+        <div class="star-icon" aria-label="Favorite">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M18 3.2L22.3 12L32 13.4L25 20.2L26.7 29.8L18 25.2L9.3 29.8L11 20.2L4 13.4L13.7 12L18 3.2Z" stroke="#797E7D" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- More Fast Servers -->
+      <h2 class="fast-servers-title">More Fast Servers:</h2>
+      <div class="fast-servers-row">
+        <div class="server-pills">
+          <div class="server-pill">
+            <div class="flag-sm">
+              <svg width="38" height="38" viewBox="0 0 38 38">
+                <rect width="38" height="38" fill="#F2F2EF" />
+                <rect y="0" width="38" height="4.8" fill="#C41E2E" />
+                <rect y="9.5" width="38" height="4.8" fill="#C41E2E" />
+                <rect y="19" width="38" height="4.8" fill="#C41E2E" />
+                <rect y="28.5" width="38" height="4.8" fill="#C41E2E" />
+                <rect x="0" y="0" width="19" height="19.5" fill="#1765B8" />
+                <circle cx="4.5" cy="4.5" r="1.3" fill="#FDFDFD" />
+                <circle cx="9.8" cy="4.5" r="1.3" fill="#FDFDFD" />
+                <circle cx="15" cy="4.5" r="1.3" fill="#FDFDFD" />
+                <circle cx="7.2" cy="8.8" r="1.3" fill="#FDFDFD" />
+                <circle cx="12.5" cy="8.8" r="1.3" fill="#FDFDFD" />
+                <circle cx="4.5" cy="13.2" r="1.3" fill="#FDFDFD" />
+                <circle cx="9.8" cy="13.2" r="1.3" fill="#FDFDFD" />
+                <circle cx="15" cy="13.2" r="1.3" fill="#FDFDFD" />
+                <circle cx="7.2" cy="17" r="1.3" fill="#FDFDFD" />
+                <circle cx="12.5" cy="17" r="1.3" fill="#FDFDFD" />
+              </svg>
+            </div>
+            <span class="pill-text">Los Angeles</span>
+          </div>
+
+          <div class="server-pill">
+            <div class="flag-sm">
+              <svg width="38" height="38" viewBox="0 0 38 38">
+                <rect x="0" y="0" width="38" height="10" fill="#C81D2B" />
+                <rect x="0" y="10" width="38" height="18" fill="#ECC016" />
+                <rect x="0" y="28" width="38" height="10" fill="#C81D2B" />
+              </svg>
+            </div>
+            <span class="pill-text">Madrid</span>
+          </div>
+        </div>
+
+        <div class="search-icon" aria-label="Search servers">
+          <svg width="34" height="34" viewBox="0 0 35 35" fill="none">
+            <circle cx="14.5" cy="14.5" r="11.5" stroke="#EBEBEB" stroke-width="2.4" />
+            <line x1="23" y1="23" x2="32.5" y2="32.5" stroke="#EBEBEB" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Disconnect & Pause -->
+      <div class="action-row">
+        <div class="disconnect-btn">Disconnect</div>
+        <div class="pause-btn" aria-label="Pause connection">
+          <div class="pause-inner">
+            <span class="pause-bar"></span>
+            <span class="pause-bar"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- More VPN Options -->
+      <div class="more-vpn-row">
+        <svg width="29" height="31" viewBox="0 0 29 31" fill="none">
+          <path d="M12.8 1.5C13.8 0.9 15.2 0.9 16.2 1.5L25.8 7C26.9 7.6 27.5 8.8 27.5 10V21C27.5 22.2 26.9 23.4 25.8 24L16.2 29.5C15.2 30.1 13.8 30.1 12.8 29.5L3.2 24C2.1 23.4 1.5 22.2 1.5 21V10C1.5 8.8 2.1 7.6 3.2 7L12.8 1.5Z" fill="#797E7D" />
+          <circle cx="14.5" cy="15.5" r="5" fill="#0E1311" />
+        </svg>
+        <span class="more-vpn-text">More VPN Options</span>
+      </div>
+    </section>
+
+    <!-- Light Lower Section -->
+    <section class="light-section">
+      <h2 class="section-title">Advanced Options</h2>
+
+      <div class="option-card">
+        <div class="card-left">
+          <div class="scanner-circle">
+            <svg width="31" height="27" viewBox="0 0 36 32" fill="none">
+              <path d="M2 10.5C2 7.2 4.7 4.5 8 4.5H16.2V27.5H8C4.7 27.5 2 24.8 2 21.5V10.5Z" fill="#0E1311" />
+              <rect x="5.5" y="14.4" width="3" height="3" rx="1.5" fill="#E2F1FA" />
+              <rect x="10.2" y="14.4" width="3" height="3" rx="1.5" fill="#E2F1FA" />
+              <path d="M19.8 2H27.5C31.4 2 34.5 5.1 34.5 9V23C34.5 26.9 31.4 30 27.5 30H19.8V2Z" fill="#0E1311" />
+            </svg>
+          </div>
+          <div class="card-text-group">
+            <div class="card-title">Device Scanner</div>
+            <div class="card-status">
+              <div class="check-circle">
+                <svg width="15" height="11" viewBox="0 0 16 12" fill="none">
+                  <path d="M2 6L6 10L14 2" stroke="#0E1311" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="card-subtitle">Actively Running</span>
+            </div>
+          </div>
+        </div>
+        <div class="chevron-circle">
+          <svg width="14" height="24" viewBox="0 0 16 26" fill="none">
+            <path d="M3 3L13 13L3 23" stroke="#0E1311" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="option-card-peek" aria-hidden="true">
+        <div class="peek-circle-pink"></div>
+        <div class="peek-chevron"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+      <div class="nav-items">
+        <!-- Home (Active) -->
+        <div class="nav-item-active">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M12.6 2.8C13.4 2.1 14.6 2.1 15.4 2.8L24.4 10.6C25.1 11.2 25.5 12.1 25.5 13V23C25.5 24.4 24.4 25.5 23 25.5H5C3.6 25.5 2.5 24.4 2.5 23V13C2.5 12.1 2.9 11.2 3.6 10.6L12.6 2.8Z" fill="#0E1311" />
+            <circle cx="14" cy="16.5" r="3" fill="#07EBC9" />
+          </svg>
+          <div class="nav-badge">
+            <div class="nav-badge-dot"></div>
+          </div>
+        </div>
+
+        <!-- Shield Security -->
+        <div class="nav-item">
+          <svg width="26" height="30" viewBox="0 0 28 32" fill="none">
+            <path d="M14 2L3.5 6.2V14.8C3.5 21.8 8 27.6 14 29.8C20 27.6 24.5 21.8 24.5 14.8V6.2L14 2Z" fill="#797E7D" />
+            <circle cx="14" cy="13.5" r="2.8" fill="#0E1311" />
+            <path d="M12.8 15.3H15.2L14.9 20.8H13.1L12.8 15.3Z" fill="#0E1311" />
+          </svg>
+        </div>
+
+        <!-- Devices -->
+        <div class="nav-item">
+          <svg width="31" height="27" viewBox="0 0 36 32" fill="none">
+            <path d="M2 10.5C2 7.2 4.7 4.5 8 4.5H16.2V27.5H8C4.7 27.5 2 24.8 2 21.5V10.5Z" fill="#797E7D" />
+            <rect x="5.5" y="14.4" width="3" height="3" rx="1.5" fill="#0E1311" />
+            <rect x="10.2" y="14.4" width="3" height="3" rx="1.5" fill="#0E1311" />
+            <path d="M19.8 2H27.5C31.4 2 34.5 5.1 34.5 9V23C34.5 26.9 31.4 30 27.5 30H19.8V2Z" fill="#797E7D" />
+          </svg>
+        </div>
+
+        <!-- Speedometer -->
+        <div class="nav-item">
+          <svg width="29" height="29" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" fill="#797E7D" />
+            <circle cx="7.8" cy="16" r="1.7" fill="#0E1311" />
+            <circle cx="10.2" cy="10.2" r="1.7" fill="#0E1311" />
+            <circle cx="16" cy="7.8" r="1.7" fill="#0E1311" />
+            <circle cx="21.8" cy="10.2" r="1.7" fill="#0E1311" />
+            <circle cx="24.2" cy="16" r="1.7" fill="#0E1311" />
+            <circle cx="16" cy="16.5" r="2.7" fill="#0E1311" />
+            <path d="M16 16.5L22.5 22.8" stroke="#0E1311" stroke-width="2.6" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Activity / Diagnostics -->
+        <div class="nav-item">
+          <svg width="28" height="24" viewBox="0 0 30 26" fill="none">
+            <rect x="1" y="2" width="28" height="22" rx="5.5" fill="#797E7D" />
+            <path d="M1 13H8.2L11.5 7.2L16.5 18.8L19.8 13H29" stroke="#0E1311" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="home-indicator"></div>
+    </nav>
+  </main>
+</body>
+</html>
